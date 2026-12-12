@@ -1,0 +1,123 @@
+import {
+  ExternalLink,
+  LogOut,
+  Menu,
+  PackageSearch,
+  X,
+} from 'lucide-react';
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../../context/useAuth.js';
+import { ADMIN_SECTIONS } from '../admin/adminSections.js';
+import { MapBackdrop } from '../ui/MapBackdrop.jsx';
+import styles from './AdminPortalLayout.module.css';
+
+export function AdminPortalLayout({ activeSection, onSelectSection, counts = {}, children }) {
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+
+  async function handleLogout() {
+    await logout();
+    navigate('/admin/login', { replace: true });
+  }
+
+  function handleSelect(sectionId) {
+    setMobileNavOpen(false);
+    if (onSelectSection) {
+      onSelectSection(sectionId);
+    } else {
+      navigate(sectionId === 'dashboard' ? '/admin' : `/admin?tab=${sectionId}`);
+    }
+  }
+
+  const navContent = (
+    <>
+      <div className={styles.navGroup} role="navigation" aria-label="Admin portal sections">
+        {ADMIN_SECTIONS.map(({ id, label, icon: SectionIcon }) => {
+          const active = activeSection === id;
+          const badgeCount = counts[id];
+          return (
+            <button
+              key={id}
+              type="button"
+              onClick={() => handleSelect(id)}
+              aria-current={active ? 'page' : undefined}
+              className={`${styles.navItem} ${active ? styles.navItemActive : ''}`}
+            >
+              <SectionIcon size={17} strokeWidth={1.75} className={styles.navIcon} aria-hidden="true" />
+              <span className={styles.navLabel}>{label}</span>
+              {typeof badgeCount === 'number' && badgeCount > 0 && (
+                <span className={styles.navCount}>{badgeCount}</span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+
+      <div className={styles.sidebarFooter}>
+        <div className={styles.adminIdentity}>
+          <span className={styles.adminRole}>Security staff</span>
+          <span className={styles.adminEmail}>{user?.email}</span>
+        </div>
+        <div className={styles.sidebarActions}>
+          <Link to="/browse" className={styles.utilityLink}>
+            <ExternalLink size={15} strokeWidth={1.75} aria-hidden="true" />
+            <span>Back to the board</span>
+          </Link>
+          <button type="button" onClick={handleLogout} className={styles.logoutBtn}>
+            <LogOut size={15} strokeWidth={1.75} aria-hidden="true" />
+            <span>Sign out</span>
+          </button>
+        </div>
+      </div>
+    </>
+  );
+
+  return (
+    <div className={styles.shell}>
+      <a href="#main" className="skipLink">
+        Skip to content
+      </a>
+      <aside className={styles.sidebar}>
+        <MapBackdrop variant="sidebar" showPins={false} />
+        <div className={styles.sidebarInner}>
+          <Link to="/admin" className={styles.brand}>
+            <PackageSearch size={20} strokeWidth={1.75} className={styles.logoMark} aria-hidden="true" />
+            <div className={styles.brandText}>
+              <span className={styles.wordmark}>FindBack</span>
+              <span className={styles.subLabel}>Staff console</span>
+            </div>
+          </Link>
+
+          <div className={styles.desktopSidebarBody}>{navContent}</div>
+
+          <button
+            type="button"
+            aria-expanded={mobileNavOpen}
+            aria-controls="admin-mobile-nav"
+            onClick={() => setMobileNavOpen((prev) => !prev)}
+            className={styles.mobileToggle}
+          >
+            {mobileNavOpen ? (
+              <X size={20} strokeWidth={1.75} aria-hidden="true" />
+            ) : (
+              <Menu size={20} strokeWidth={1.75} aria-hidden="true" />
+            )}
+            <span>{mobileNavOpen ? 'Close' : 'Menu'}</span>
+          </button>
+        </div>
+
+        {mobileNavOpen && (
+          <div id="admin-mobile-nav" className={styles.mobileSidebarBody}>
+            {navContent}
+          </div>
+        )}
+      </aside>
+
+      <main id="main" tabIndex={-1} className={styles.workspace}>
+        <div className={styles.workspaceInner}>{children}</div>
+      </main>
+    </div>
+  );
+}

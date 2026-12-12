@@ -1,0 +1,140 @@
+/* Inset banner: a rounded evergreen panel that sits inside the page width,
+   below the floating navigation bar. */
+.wrapper {
+  position: relative;
+  width: 100%;
+  padding: calc(var(--header-height) + var(--space-3)) var(--space-5) 0;
+}
+
+.hero {
+  position: relative;
+  width: 100%;
+  max-width: calc(var(--max-width) - 2 * var(--space-5));
+  margin: 0 auto;
+  background: var(--gradient-navy);
+  color: var(--navy-ink);
+  border-radius: var(--radius-hero);
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: 0 24px 48px -28px rgba(8, 40, 36, 0.55);
+}
+
+.sm {
+  padding: var(--space-7) var(--space-7) var(--space-7);
+}
+
+.lg {
+  padding: var(--space-8) var(--space-7);
+}
+
+.decor {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.orbA,
+.orbB {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.orbA {
+  width: 420px;
+  height: 420px;
+  right: -120px;
+  top: -190px;
+  background: radial-gradient(circle, rgba(94, 234, 212, 0.18) 0%, rgba(94, 234, 212, 0) 65%);
+  box-shadow: 0 0 0 56px rgba(255, 255, 255, 0.025), 0 0 0 112px rgba(255, 255, 255, 0.02);
+}
+
+.orbB {
+  width: 260px;
+  height: 260px;
+  left: -90px;
+  bottom: -150px;
+  background: radial-gradient(circle, rgba(129, 140, 248, 0.22) 0%, rgba(129, 140, 248, 0) 65%);
+}
+
+.gridPattern {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.10) 1px, transparent 1.4px);
+  background-size: 20px 20px;
+  -webkit-mask-image: linear-gradient(100deg, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 1) 100%);
+  mask-image: linear-gradient(100deg, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 1) 100%);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+}
+
+.innerWithAside {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-7);
+}
+
+.contentCol {
+  min-width: 0;
+}
+
+.asideCol {
+  width: 360px;
+  display: flex;
+  justify-content: flex-start;
+  order: -1;
+}
+
+@media (max-width: 960px) {
+  .innerWithAside {
+    display: block;
+  }
+
+  .asideCol {
+    display: none;
+  }
+}
+
+.eyebrow {
+  margin-bottom: var(--space-3);
+}
+
+.title {
+  margin: 0 0 var(--space-3);
+  color: var(--navy-ink);
+  letter-spacing: -0.03em;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--navy-ink-2);
+  font-size: var(--text-body);
+  max-width: 60ch;
+}
+
+@media (max-width: 640px) {
+  .wrapper {
+    padding: calc(var(--header-height) + var(--space-2)) var(--space-3) 0;
+  }
+
+  .hero {
+    border-radius: var(--radius-xl);
+  }
+
+  .sm {
+    padding: var(--space-6) var(--space-5);
+  }
+
+  .lg {
+    padding: var(--space-7) var(--space-5);
+  }
+
+  .subtitle {
+    font-size: var(--text-sm);
+  }
+}

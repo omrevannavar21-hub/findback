@@ -1,0 +1,172 @@
+.page {
+  display: flex;
+  flex-direction: column;
+}
+
+.heroMetaRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.heroBack {
+  display: inline-flex;
+  align-items: center;
+  color: var(--navy-ink-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 6px var(--space-3);
+  border: 1px solid var(--navy-border);
+  border-radius: var(--radius-sm);
+  background-color: rgba(255, 255, 255, 0.08);
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+@media (max-width: 820px), (pointer: coarse) {
+  .heroBack {
+    min-height: 44px;
+    padding: var(--space-2) var(--space-3);
+  }
+}
+
+.heroBack:hover {
+  color: var(--navy-ink);
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+.heroBack:focus-visible {
+  outline: 2px solid var(--navy-ink);
+  outline-offset: 2px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: var(--space-6) auto 0;
+  padding: 0 var(--space-5) var(--space-7);
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.card {
+  padding: var(--space-5);
+  background-color: var(--card-surface);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.sectionHeading {
+  font-size: var(--text-lg);
+  margin: 0;
+}
+
+.compareGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-4);
+}
+
+.panel {
+  padding: var(--space-4);
+  background-color: var(--surface);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+}
+
+.panelTitle {
+  font-size: var(--text-body);
+  margin: 0 0 var(--space-2);
+}
+
+.hiddenDetail {
+  margin: 0;
+  font-size: var(--text-sm);
+  white-space: pre-wrap;
+}
+
+.dl {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.dlRow dt {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--ink-2);
+  margin-bottom: var(--space-1);
+}
+
+.dlRow dd {
+  margin: 0;
+  font-size: var(--text-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.decisionBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 640px;
+}
+
+.btnRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.notice {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.handoverCodeBox {
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--found-tint);
+  border: 1px solid var(--found);
+  border-radius: var(--radius-md);
+  color: var(--ink);
+}
+
+.handoverCodeText {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.handoverCodeDigits {
+  font-family: var(--font-mono);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--found);
+}
+
+.errorText {
+  font-size: var(--text-sm);
+  color: var(--lost);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 var(--space-4) var(--space-5);
+  }
+
+  .card {
+    padding: var(--space-4);
+  }
+}

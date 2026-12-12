@@ -1,0 +1,221 @@
+.footer {
+  margin-top: var(--space-8);
+  padding: 0 var(--space-5) var(--space-5);
+  color: var(--ink);
+}
+
+.inner {
+  max-width: calc(var(--max-width) - 2 * var(--space-5));
+  margin: 0 auto;
+  padding: var(--space-5);
+  background-color: var(--card-surface);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-hero);
+  box-shadow: var(--shadow-card);
+}
+
+.ctaStrip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding: var(--space-6);
+  border-radius: var(--radius-xl);
+  background: var(--gradient-navy);
+  color: var(--navy-ink);
+}
+
+.ctaCopy {
+  min-width: 0;
+}
+
+.ctaTitle {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.ctaText {
+  margin: 0;
+  color: var(--navy-ink-2);
+  font-size: var(--text-sm);
+}
+
+.ctaActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.ctaPrimary,
+.ctaSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 180ms var(--ease-out), background-color var(--transition-fast);
+}
+
+.ctaPrimary {
+  background-color: #5EEAD4;
+  color: #062C28;
+}
+
+.ctaPrimary:hover {
+  background-color: #99F6E4;
+  color: #062C28;
+  transform: translateY(-1px);
+}
+
+.ctaSecondary {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: var(--navy-ink);
+}
+
+.ctaSecondary:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--navy-ink);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+  padding: var(--space-7) var(--space-3) var(--space-6);
+}
+
+.brandCol {
+  min-width: 0;
+}
+
+.col {
+  min-width: 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.logoMark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--gradient-navy);
+  color: #5EEAD4;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.blurb {
+  margin: 0;
+  max-width: 36ch;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+
+.heading {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.linkList,
+.deskInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.link {
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.deskLine {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-3) var(--space-1);
+  border-top: 1px dashed var(--rule);
+  color: var(--ink-2);
+  font-size: var(--text-xs);
+}
+
+.year {
+  font-family: var(--font-mono);
+}
+
+@media (max-width: 900px) {
+  .ctaStrip {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .brandCol {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer {
+    padding: 0 var(--space-3) var(--space-3);
+  }
+
+  .inner {
+    padding: var(--space-3);
+    border-radius: var(--radius-xl);
+  }
+
+  .ctaStrip {
+    padding: var(--space-5);
+  }
+
+  .columns {
+    padding: var(--space-6) var(--space-2) var(--space-5);
+  }
+}
